@@ -4,19 +4,22 @@ const User = require("./models/user");
 require("./config/database");
 const app = express();
 
+app.use(express.json());
 app.post("/signup", async (req, res) => {
-  const user = new User({
-    firstName: "james",
-    lastName: "bond",
-    emailId: "test@test.com",
-    password: "test123",
-  });
-  try {
-    await user.save();
-    res.send("User added successfully!");
-  } catch (err) {
-    res.status(400).send("Error saving the user:" + err.message);
-  }
+  console.log(req.body);
+  console.log("-----");
+  // const user = new User({
+  //   firstName: "james",
+  //   lastName: "bond",
+  //   emailId: "test@test.com",
+  //   password: "test123",
+  // });
+  // try {
+  //   await user.save();
+  //   res.send("User added successfully!");
+  // } catch (err) {
+  //   res.status(400).send("Error saving the user:" + err.message);
+  // }
 });
 connectDB()
   .then(() => {
