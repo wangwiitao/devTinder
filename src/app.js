@@ -21,6 +21,18 @@ app.post("/signup", async (req, res) => {
   //   res.status(400).send("Error saving the user:" + err.message);
   // }
 });
+
+app.get("/user", async (req, res) => {
+  console.log(req.body.emailId)
+  try {
+    console.log(req.body.emailId)
+    const user = await User.find({ emailId: req.body.emailId });
+    res.send(user);
+  } catch (err) {
+    res.status(400).send("get user error" + err);
+  }
+});
+
 connectDB()
   .then(() => {
     console.log("connect success");
